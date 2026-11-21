@@ -1,36 +1,25 @@
-# Blog por consola
+# Blog en Python y Django
 
 ## Descripción
 
-Este proyecto consiste en un blog desarrollado en Python que permite administrar publicaciones mediante un menú interactivo en la consola.
+Este proyecto consiste en un blog desarrollado en Python que comenzó como una aplicación por consola y se encuentra en proceso de transformación en una aplicación web con Django.
 
-El programa utiliza Programación Orientada a Objetos (POO) y permite guardar y recuperar publicaciones mediante un archivo JSON.
-
-## Funcionalidades
-
-1. Ver todos los posts.
-2. Buscar posts por título.
-3. Filtrar posts por tag.
-4. Crear un nuevo post.
-5. Validar la estructura de los posts.
-6. Guardar posts en JSON.
-7. Salir del programa.
+El blog por consola utiliza Programación Orientada a Objetos (POO) y permite guardar y recuperar publicaciones mediante un archivo JSON.
 
 ## Estructura del proyecto
 
-- `main.py`: coordina la ejecución del programa.
-- `blog/__init__.py`: identifica el paquete blog.
-- `blog/datos.py`: contiene las funciones para cargar y guardar publicaciones.
-- `blog/menu.py`: muestra el menú y recibe los datos ingresados por el usuario.
-- `blog/modelos.py`: contiene las clases Autor, Post y Blog.
-- `blog/operaciones.py`: muestra las publicaciones en la consola.
-- `blog/validaciones.py`: contiene la función para validar los posts.
-- `posts.json`: almacena las publicaciones.
-- `.gitignore`: indica qué archivos y carpetas debe ignorar Git.
+- `main.py`: ejecuta el blog por consola.
+- `blog/`: contiene los módulos del blog original.
+- `posts.json`: almacena las publicaciones del blog por consola.
+- `manage.py`: permite ejecutar comandos de Django.
+- `blog_project/`: contiene la configuración principal del proyecto Django.
+- `posts/`: aplicación Django destinada a las publicaciones del blog.
+- `requirements.txt`: contiene las dependencias necesarias.
+- `.gitignore`: identifica los archivos que Git debe ignorar.
 
 ## Programación Orientada a Objetos
 
-El programa utiliza tres clases principales:
+El blog por consola utiliza tres clases:
 
 - **Autor:** representa a una persona autora y contiene su información.
 - **Post:** representa una publicación y contiene un objeto Autor.
@@ -38,20 +27,54 @@ El programa utiliza tres clases principales:
 
 ## Persistencia JSON
 
-Al iniciar el programa, se cargan las publicaciones desde `posts.json`.
+Al iniciar el blog por consola, las publicaciones se cargan desde `posts.json` y se convierten en objetos.
 
-Los datos almacenados como diccionarios se convierten en objetos de las clases Autor y Post.
+Al seleccionar la opción de guardar, los objetos se convierten en diccionarios y se almacenan nuevamente en el archivo JSON.
 
-Al seleccionar la opción de guardar, los objetos se convierten nuevamente en diccionarios y se almacenan en `posts.json`.
+## Instalación del proyecto Django
 
-Esto permite conservar las publicaciones entre distintas ejecuciones del programa.
+**1. Clonar el repositorio:**
 
-## Ejecución
+`git clone https://github.com/marnimco/blog_consola.git`
 
-Para ejecutar el programa, abrir una terminal en la carpeta principal del proyecto y escribir:
+**2. Entrar en la carpeta:**
+
+`cd blog_consola`
+
+**3. Crear un entorno virtual:**
+
+`python -m venv venv`
+
+**4. Activar el entorno virtual en Windows PowerShell:**
+
+`.\venv\Scripts\Activate.ps1`
+
+**5. Instalar las dependencias:**
+
+`pip install -r requirements.txt`
+
+**6. Iniciar el servidor de Django:**
+
+`python manage.py runserver`
+
+**7. Abrir en el navegador:**
+
+http://127.0.0.1:8000/
+
+## Aplicación Django
+
+El proyecto Django se llama `blog_project` y contiene una aplicación llamada `posts`, registrada en `INSTALLED_APPS`.
+
+El idioma está configurado como español de Argentina y la zona horaria corresponde a Buenos Aires.
+
+Esta etapa contiene la configuración inicial de Django. Las funcionalidades web del blog se desarrollarán en las siguientes entregas.
+
+## Ejecución del blog por consola
+
+Para ejecutar la versión anterior del blog, escribir:
 
 `python main.py`
 
-El programa mostrará un menú interactivo para seleccionar sus funcionalidades.
+El programa permite listar, buscar, filtrar, crear y validar publicaciones, además de guardar los datos en JSON.
 
-Para conservar las publicaciones nuevas, seleccionar la opción 6 antes de salir.
+Para conservar nuevas publicaciones, seleccionar la opción 6 antes de salir.

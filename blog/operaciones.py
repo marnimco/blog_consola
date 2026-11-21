@@ -3,3 +3,4 @@ def mostrar_posts(lista):
         print(post.titulo)
         print(post.autor.nombre)
         print(post.estado)
+
