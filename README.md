@@ -6,6 +6,16 @@ Este proyecto consiste en un blog desarrollado en Python que comenzó como una a
 
 El blog por consola utiliza Programación Orientada a Objetos (POO) y permite guardar y recuperar publicaciones mediante un archivo JSON.
 
+## Requisitos
+
+Para instalar y ejecutar el proyecto Django se necesita:
+
+- **Python 3.12 o superior.**
+- **Django 6.1.3**, que requiere Python 3.12 o superior.
+- Git, para clonar el repositorio.
+
+Se recomienda utilizar un entorno virtual para instalar las dependencias del proyecto.
+
 ## Estructura del proyecto
 
 - `main.py`: ejecuta el blog por consola.
@@ -33,39 +43,63 @@ Al seleccionar la opción de guardar, los objetos se convierten en diccionarios 
 
 ## Instalación del proyecto Django
 
-**1. Clonar el repositorio:**
+### 1. Clonar el repositorio
 
 `git clone https://github.com/marnimco/blog_consola.git`
 
-**2. Entrar en la carpeta:**
+### 2. Entrar en la carpeta del proyecto
 
 `cd blog_consola`
 
-**3. Crear un entorno virtual:**
+### 3. Crear un entorno virtual
+
+**En Windows:**
 
 `python -m venv venv`
 
-**4. Activar el entorno virtual en Windows PowerShell:**
+**En macOS o Linux:**
+
+`python3 -m venv venv`
+
+### 4. Activar el entorno virtual
+
+**En Windows PowerShell:**
 
 `.\venv\Scripts\Activate.ps1`
 
-**5. Instalar las dependencias:**
+**En macOS o Linux:**
 
-`pip install -r requirements.txt`
+`source venv/bin/activate`
 
-**6. Iniciar el servidor de Django:**
+Una vez activado, el entorno virtual permite instalar las dependencias sin afectar otras instalaciones de Python.
+
+### 5. Instalar las dependencias
+
+Con el entorno virtual activado, ejecutar:
+
+`python -m pip install -r requirements.txt`
+
+Este comando instala las dependencias especificadas en `requirements.txt`, incluido Django.
+
+### 6. Iniciar el servidor de Django
 
 `python manage.py runserver`
 
-**7. Abrir en el navegador:**
+### 7. Abrir el proyecto en el navegador
+
+Ingresar a:
 
 http://127.0.0.1:8000/
+
+Si la instalación fue correcta, se mostrará la página inicial de Django.
+
+Para detener el servidor, presionar `Ctrl + C` en la terminal.
 
 ## Aplicación Django
 
 El proyecto Django se llama `blog_project` y contiene una aplicación llamada `posts`, registrada en `INSTALLED_APPS`.
 
-El idioma está configurado como español de Argentina y la zona horaria corresponde a Buenos Aires.
+El idioma está configurado como español de Argentina (`es-ar`) y la zona horaria corresponde a Buenos Aires (`America/Argentina/Buenos_Aires`).
 
 Esta etapa contiene la configuración inicial de Django. Las funcionalidades web del blog se desarrollarán en las siguientes entregas.
 
@@ -78,3 +112,9 @@ Para ejecutar la versión anterior del blog, escribir:
 El programa permite listar, buscar, filtrar, crear y validar publicaciones, además de guardar los datos en JSON.
 
 Para conservar nuevas publicaciones, seleccionar la opción 6 antes de salir.
+
+## Estado del proyecto
+
+El repositorio conserva el blog original desarrollado por consola y la estructura inicial del proyecto Django.
+
+En las próximas etapas se incorporarán modelos de datos, migraciones, vistas y otras funcionalidades necesarias para transformar el blog en una aplicación web.
