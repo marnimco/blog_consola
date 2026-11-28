@@ -115,6 +115,24 @@ Para conservar nuevas publicaciones, seleccionar la opción 6 antes de salir.
 
 ## Estado del proyecto
 
-El repositorio conserva el blog original desarrollado por consola y la estructura inicial del proyecto Django.
+El repositorio conserva el blog original desarrollado por consola y una primera versión web creada con Django.
 
-En las próximas etapas se incorporarán modelos de datos, migraciones, vistas y otras funcionalidades necesarias para transformar el blog en una aplicación web.
+La aplicación web incluye:
+
+Una página de inicio que presenta el proyecto literario.
+
+Una página «Acerca de» con información sobre la autora.
+
+Un menú de navegación entre ambas páginas.
+
+Templates HTML que utilizan herencia mediante base.html.
+
+Vistas basadas en funciones que utilizan render().
+
+URLs organizadas dentro de la aplicación posts.
+
+Una hoja de estilos CSS personalizada.
+
+El proyecto está orientado al desarrollo de un portfolio literario personal, donde próximamente se podrán publicar libros, poemas, novedades y artículos.
+
+Las funcionalidades de gestión de publicaciones, autenticación de usuarios y almacenamiento en base de datos se incorporarán en futuras etapas.
