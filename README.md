@@ -133,6 +133,6 @@ URLs organizadas dentro de la aplicación posts.
 
 Una hoja de estilos CSS personalizada.
 
-El proyecto está orientado al desarrollo de un portfolio literario personal, donde próximamente se podrán publicar libros, poemas, novedades y artículos.
+El proyecto consiste en un blog literario desarrollado con Django, concebido como portfolio personal de escritora. Su objetivo es permitir la publicación y gestión de obras, poemas, artículos y novedades.
 
 Las funcionalidades de gestión de publicaciones, autenticación de usuarios y almacenamiento en base de datos se incorporarán en futuras etapas.
