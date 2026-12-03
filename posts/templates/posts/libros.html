@@ -1,0 +1,27 @@
+
+{% extends 'posts/base.html' %}
+
+{% block content %}
+
+<section class="libros">
+    <h2>Mis libros</h2>
+
+    {% for libro in libros %}
+
+        <article class="publicacion">
+            <h3>{{ libro.titulo }}</h3>
+
+            <div class="texto-publicacion">
+                {{ libro.contenido|linebreaks }}
+            </div>
+        </article>
+
+    {% empty %}
+
+        <p>Próximamente, mis obras literarias.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

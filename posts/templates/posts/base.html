@@ -10,13 +10,16 @@
 </head>
 <body>
     <header>
-        <h1>Archivo literario</h1>
+        <h1>Portfolio literario</h1>
         <p>Un espacio de escritura, poesía y literatura.</p>
 
-        <nav>
-            <a href="{% url 'posts:inicio' %}">Inicio</a>
-            <a href="{% url 'posts:acerca' %}">Acerca de</a>
-        </nav>
+    <nav>
+        <a href="{% url 'posts:inicio' %}">Sobre mí</a>
+        <a href="{% url 'posts:lista_posts' %}">Poemas</a>
+        <a href="{% url 'posts:libros' %}">Libros</a>
+    </nav>
+
+
     </header>
 
     <main>

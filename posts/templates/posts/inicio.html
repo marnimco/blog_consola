@@ -2,17 +2,21 @@
 {% extends 'posts/base.html' %}
 
 {% block content %}
-<section class="bienvenida">
-    <h2>Bienvenidos a mi archivo literario</h2>
 
-    <p>
-        Este es un espacio en el que encontrarán mis obras.
-    </p>
+<section class="sobre-mi">
+    <h2>Sobre mí</h2>
 
-    <p>
-        Aquí también publicaré novedades sobre mis proyectos
-        y, ocasionalmente, artículos relacionados con
-        mis investigaciones.
-    </p>
+    {% if biografia %}
+
+        <div class="texto-publicacion">
+            {{ biografia.contenido|linebreaks }}
+        </div>
+
+    {% else %}
+
+        <p>Próximamente, mi presentación como escritora.</p>
+
+    {% endif %}
 </section>
+
 {% endblock %}

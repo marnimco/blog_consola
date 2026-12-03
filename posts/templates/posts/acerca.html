@@ -3,22 +3,14 @@
 
 {% block content %}
 <section class="acerca">
-    <h2>Acerca de mí</h2>
+    <h2>Sobre mí</h2>
 
-    <p>
-        Soy Martina, escritora y profesora de Lengua y Literatura
-        de Buenos Aires, Argentina.
-    </p>
-
-    <p>
-        Mi trabajo se vincula con la literatura, la poesía
-        y la investigación sobre nuevas formas de escritura.
-    </p>
-
-    <p>
-        Este sitio reúne mi producción literaria y busca
-        convertirse en un espacio para compartir mis obras,
-        poemas, novedades y reflexiones sobre la escritura.
-    </p>
+    {% for post in publicaciones %}
+        <div class="texto-publicacion">
+            {{ post.contenido|linebreaks }}
+        </div>
+    {% empty %}
+        <p>Próximamente, mi presentación como escritora.</p>
+    {% endfor %}
 </section>
 {% endblock %}

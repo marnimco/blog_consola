@@ -81,6 +81,50 @@ Con el entorno virtual activado, ejecutar:
 
 Este comando instala las dependencias especificadas en `requirements.txt`, incluido Django.
 
+## Base de datos y administración
+
+El proyecto utiliza SQLite para almacenar las publicaciones.
+
+Después de instalar las dependencias, ejecutar:
+
+```powershell
+python manage.py migrate
+```
+
+Este comando crea las tablas necesarias en la base de datos.
+
+Para crear una cuenta administradora:
+
+```powershell
+python manage.py createsuperuser
+```
+
+Seguir las instrucciones de la terminal para establecer el nombre de usuario, correo electrónico y contraseña.
+
+Luego, iniciar el servidor:
+
+```powershell
+python manage.py runserver
+```
+
+Acceder al panel administrativo en:
+
+http://127.0.0.1:8000/admin/
+
+Desde este panel se pueden crear, editar y eliminar publicaciones, asignándolas a una sección y un estado.
+
+### Secciones del portfolio
+
+- Sobre mí: presentación personal de la escritora.
+- Libros: obras literarias y sus descripciones.
+- Poemas: archivo de poesía.
+
+Las publicaciones pueden tener tres estados: borrador, publicado o archivado.
+
+Solamente las publicaciones con estado "Publicado" se muestran en el sitio web.
+
+La base de datos local db.sqlite3 no se incluye en GitHub. Cada persona puede crear su propia base ejecutando las migraciones.
+
 ### 6. Iniciar el servidor de Django
 
 `python manage.py runserver`

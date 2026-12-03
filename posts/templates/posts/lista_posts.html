@@ -1,0 +1,36 @@
+
+{% extends 'posts/base.html' %}
+
+{% block content %}
+
+<section class="publicaciones">
+    <h2>Publicaciones literarias</h2>
+
+    <p>
+        Un espacio para compartir mis textos.
+    </p>
+
+    {% for post in posts %}
+
+        <article class="publicacion">
+            <h3>{{ post.titulo }}</h3>
+
+            <p class="datos-publicacion">
+                {{ post.autor }} |
+                {{ post.fecha_creacion|date:"d/m/Y" }}
+            </p>
+
+            <div class="texto-publicacion">
+                {{ post.contenido|linebreaks }}
+            </div>
+        </article>
+
+    {% empty %}
+
+        <p>Todavía no hay publicaciones disponibles.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}
