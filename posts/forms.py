@@ -14,4 +14,5 @@ class PostForm(forms.ModelForm):
             'seccion',
             'estado',
             'imagen',
+            'archivo_pdf',
         ]

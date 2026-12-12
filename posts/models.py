@@ -1,6 +1,6 @@
 
 from django.db import models
-
+from django.core.validators import FileExtensionValidator
 from django_prose_editor.fields import ProseEditorField
 
 class Post(models.Model):
@@ -38,6 +38,12 @@ class Post(models.Model):
     upload_to='posts/',
     null=True,
     blank=True
+    )
+
+    archivo_pdf = models.FileField(
+        upload_to='libros/',
+        blank=True,
+        validators=[FileExtensionValidator(['pdf'])]
     )
 
     estado = models.CharField(

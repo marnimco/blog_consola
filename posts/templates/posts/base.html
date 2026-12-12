@@ -5,13 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Archivo literario</title>
-    <link rel="stylesheet" href="{% static 'posts/css/estilos.css' %}?v=2">
+    <title>{% block title %}Martina Nimcowicz | Portfolio literario{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'posts/css/estilos.css' %}?v=3">
 </head>
 <body>
     <header>
-        <h1>Portfolio literario</h1>
-        <p>Un espacio de escritura, poesía y literatura.</p>
+        <h1>Martina Nimcowicz</h1>
+        <p>Portfolio literario</p>
 
     <nav>
         <a href="{% url 'posts:inicio' %}">Sobre mí</a>
@@ -28,7 +28,7 @@
     </main>
 
     <footer>
-        <p>Portfolio literario personal</p>
+        <p>Martina Nimcowicz | Portfolio literario</p>
     </footer>
 </body>
 </html>

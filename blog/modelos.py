@@ -14,7 +14,6 @@ class Autor:
             "redes_sociales": self.redes_sociales
         }
 
-
 class Post:
     def __init__(self, id, titulo, autor, categoria, contenido, tags, estado):
         self.id = id
@@ -35,7 +34,6 @@ class Post:
             "tags": self.tags,
             "estado": self.estado
         }
-
 
 class Blog:
     def __init__(self, posts):

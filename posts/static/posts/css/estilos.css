@@ -1,5 +1,7 @@
 
-/* Colores y configuración general */
+/* ========================================
+   COLORES Y CONFIGURACIÓN GENERAL
+======================================== */
 
 body {
     margin: 0;
@@ -13,7 +15,10 @@ body {
     flex-direction: column;
 }
 
-/* Encabezado del sitio */
+
+/* ========================================
+   ENCABEZADO DEL SITIO
+======================================== */
 
 header {
     background-color: #e9dfea;
@@ -35,7 +40,10 @@ header p {
     font-size: 17px;
 }
 
-/* Menú de navegación */
+
+/* ========================================
+   MENÚ DE NAVEGACIÓN
+======================================== */
 
 nav {
     display: flex;
@@ -54,7 +62,10 @@ nav a:hover {
     border-bottom-color: #765878;
 }
 
-/* Contenido principal */
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
 
 main {
     flex: 1;
@@ -78,63 +89,87 @@ section h2 {
 }
 
 section p {
-    margin-bottom: 20px;
-}
-
-/* Pie de página */
-
-footer {
-    text-align: center;
-    background-color: #e9dfea;
-    padding: 15px;
-    font-size: 14px;
-}
-
-/* Adaptación a pantallas pequeñas */
-
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 30px;
-    }
-
-    main {
-        margin: 25px auto;
-    }
-
-    section {
-        padding: 25px;
-    }
+    margin-bottom: 16px;
 }
 
 
-/* Publicaciones */
+/* ========================================
+   PUBLICACIONES: LIBROS Y POEMAS
+======================================== */
 
-.publicacion {
-    padding: 25px 0;
-    margin-bottom: 25px;
+/*
+   Se reduce el espacio entre publicaciones.
+   Se incluyen ambas clases por compatibilidad
+   con los archivos HTML actuales.
+*/
+
+.publicacion,
+.entrada-listado {
+    padding: 12px 0 16px;
+    margin: 0;
     border-bottom: 1px solid #e9dfea;
 }
 
-.publicacion h3 {
+.publicacion:last-child,
+.entrada-listado:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* Títulos de publicaciones */
+
+.publicacion h3,
+.entrada-listado h3 {
     color: #765878;
     font-size: 25px;
     font-weight: normal;
-    margin-bottom: 5px;
+    line-height: 1.4;
+    margin: 0 0 6px;
 }
+
+/* Autor y fecha */
 
 .datos-publicacion {
     color: #786c78;
     font-size: 14px;
     font-style: italic;
+    margin: 0 0 8px;
 }
+
+
+/* ========================================
+   TEXTOS LITERARIOS
+======================================== */
 
 .texto-publicacion {
     line-height: 1.9;
-    margin: 25px 0;
+    margin: 10px 0;
+    white-space: pre-wrap;
 }
 
-/* Imágenes de las publicaciones */
+/*
+   Los párrafos consecutivos no agregan
+   espacios innecesarios entre los versos.
+*/
 
+.texto-publicacion p {
+    margin: 0;
+}
+
+/*
+   Los párrafos vacíos conservan el espacio
+   utilizado para separar estrofas.
+*/
+
+.texto-publicacion p:empty {
+    min-height: 1.9em;
+}
+
+
+/* ========================================
+   IMÁGENES DE PUBLICACIONES
+======================================== */
 
 .imagen-publicacion {
     display: block;
@@ -143,11 +178,46 @@ footer {
     height: auto;
     max-height: 420px;
     object-fit: contain;
-    margin: 25px auto;
+    margin: 15px auto;
     border-radius: 5px;
 }
 
-/* Enlaces de publicaciones */
+
+/* ========================================
+   FOTOGRAFÍA DE SOBRE MÍ
+======================================== */
+
+.foto-sobre-mi {
+    display: block;
+    width: 250px;
+    height: 250px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center 10%;
+    margin: 20px auto 30px;
+    border-radius: 50%;
+    border: 2px solid #d5c7d6;
+}
+
+
+/* ========================================
+   PORTADAS DE LIBROS
+======================================== */
+
+.portada-libro {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+
+/* ========================================
+   ENLACES DE PUBLICACIONES
+======================================== */
 
 .publicacion a,
 .detalle-publicacion a,
@@ -158,7 +228,75 @@ footer {
     text-underline-offset: 4px;
 }
 
-/* Formularios */
+
+/* ========================================
+   ARCHIVO DE POEMAS POR MESES
+======================================== */
+
+.archivo-mensual {
+    margin: 15px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e9dfea;
+}
+
+.archivo-mensual h3 {
+    font-size: 18px;
+    font-weight: normal;
+    color: #765878;
+    margin: 0 0 10px;
+}
+
+.archivo-mensual a {
+    display: inline-block;
+    margin: 5px 10px 5px 0;
+    padding: 6px 12px;
+    border: 1px solid #d5c7d6;
+    border-radius: 20px;
+    color: #765878;
+    text-decoration: none;
+}
+
+.archivo-mensual a:hover {
+    background-color: #e9dfea;
+}
+
+
+/* ========================================
+   BOTÓN DE DESCARGA DE LIBROS
+======================================== */
+
+.boton-descargar {
+    display: inline-block;
+    margin: 8px 10px 5px 0;
+    padding: 6px 12px;
+    border: 1px solid #d5c7d6;
+    border-radius: 20px;
+    background-color: transparent;
+    color: #765878;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.boton-descargar:hover {
+    background-color: #e9dfea;
+}
+
+/* Evitar el subrayado en todos los estados */
+
+a.boton-descargar,
+a.boton-descargar:link,
+a.boton-descargar:visited,
+a.boton-descargar:hover,
+a.boton-descargar:focus,
+a.boton-descargar:active {
+    text-decoration: none !important;
+}
+
+
+/* ========================================
+   FORMULARIOS
+======================================== */
 
 .formulario-publicacion form p {
     margin-bottom: 20px;
@@ -189,7 +327,10 @@ footer {
     line-height: 1.7;
 }
 
-/* Botones */
+
+/* ========================================
+   BOTONES DE FORMULARIOS
+======================================== */
 
 button[type="submit"] {
     background-color: #765878;
@@ -214,69 +355,63 @@ button[type="submit"]:hover {
     background-color: #7c3030;
 }
 
-/* Acciones de una publicación */
+
+/* ========================================
+   ACCIONES DE PUBLICACIONES
+======================================== */
 
 .acciones-publicacion {
     display: flex;
     gap: 25px;
     flex-wrap: wrap;
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 
-/* Presentación de poemas y textos enriquecidos */
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
 
-.texto-publicacion {
-    white-space: pre-wrap;
-    line-height: 1.9;
-}
-
-.texto-publicacion p {
-    margin: 0;
-}
-
-.texto-publicacion p:empty {
-    min-height: 1.9em;
-}
-
-
-/* Archivo de poemas por meses */
-
-.archivo-mensual {
-    margin: 30px 0;
-    padding-bottom: 25px;
-    border-bottom: 1px solid #e9dfea;
-}
-
-.archivo-mensual h3 {
-    font-size: 18px;
-    font-weight: normal;
-    color: #765878;
-}
-
-.archivo-mensual a {
-    display: inline-block;
-    margin: 5px 10px 5px 0;
-    padding: 6px 12px;
-    border: 1px solid #d5c7d6;
-    border-radius: 20px;
-    color: #765878;
-    text-decoration: none;
-}
-
-.archivo-mensual a:hover {
+footer {
+    text-align: center;
     background-color: #e9dfea;
+    padding: 15px;
+    font-size: 14px;
 }
 
 
-.foto-sobre-mi {
-    display: block;
-    width: 250px;
-    height: 250px;
-    max-width: 100%;
-    object-fit: cover;
-    object-position: center 10%;
-    margin: 20px auto 30px;
-    border-radius: 50%;
-    border: 2px solid #d5c7d6;
+/* ========================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+======================================== */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    main {
+        margin: 25px auto;
+    }
+
+    section {
+        padding: 25px;
+    }
+
+    .publicacion,
+    .entrada-listado {
+        padding: 10px 0 14px;
+    }
+
+    .foto-sobre-mi {
+        width: 200px;
+        height: 200px;
+    }
+
+    .portada-libro {
+        max-width: 140px;
+    }
 }
+
+
+

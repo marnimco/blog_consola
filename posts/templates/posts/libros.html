@@ -15,6 +15,17 @@
 
     {% for libro in libros %}
 
+    {% if libro.imagen %}
+        <img
+            src="{{ libro.imagen.url }}"
+            alt="Portada de {{ libro.titulo }}"
+            class="portada-libro"
+        >
+    {% endif %}
+
+        <article class="entrada-listado">   
+        </article>
+
         <article class="publicacion">
             <h3>{{ libro.titulo }}</h3>
 
@@ -22,14 +33,19 @@
                 {{ libro.contenido|safe }}
             </div>
 
-            <a href="{% url 'posts:detalle_post' libro.pk %}">
-                Ver libro
-            </a>
+    {% if libro.archivo_pdf %}
+        <a href="{{ libro.archivo_pdf.url }}"
+        download
+        class="boton-descargar">
+            Descargar libro
+        </a>
+    {% else %}
+        <p>Libro próximamente disponible.</p>
+    {% endif %}
+
         </article>
 
     {% empty %}
-
-        <p>Próximamente, mis obras literarias.</p>
 
     {% endfor %}
 

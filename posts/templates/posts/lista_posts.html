@@ -21,7 +21,6 @@
     {% endfor %}
 </div>
 
-
     <p>
         <a href="{% url 'posts:crear_post' %}">
             + Crear publicación
@@ -30,6 +29,9 @@
 
     {% for post in posts %}
 
+        <article class="entrada-listado">   
+        </article>
+        
         <article class="publicacion">
             <h3>{{ post.titulo }}</h3>
 
