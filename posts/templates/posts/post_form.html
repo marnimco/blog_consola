@@ -1,0 +1,37 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ titulo }} | Portfolio literario{% endblock %}
+
+{% block content %}
+
+<section class="formulario-publicacion">
+
+    <h2>{{ titulo }}</h2>
+
+    <p>
+        Completá los datos de la publicación.
+        Podés agregar una imagen si lo deseás.
+    </p>
+
+   
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.media }}
+        {{ form.as_p }}
+
+
+        <button type="submit">
+            Guardar publicación
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'posts:inicio' %}">
+            Volver al portfolio
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

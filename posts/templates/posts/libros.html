@@ -1,10 +1,17 @@
-
 {% extends 'posts/base.html' %}
+
+{% block title %}Libros | Portfolio literario{% endblock %}
 
 {% block content %}
 
 <section class="libros">
     <h2>Mis libros</h2>
+
+    <p>
+        <a href="{% url 'posts:crear_post' %}">
+            + Crear publicación
+        </a>
+    </p>
 
     {% for libro in libros %}
 
@@ -12,8 +19,12 @@
             <h3>{{ libro.titulo }}</h3>
 
             <div class="texto-publicacion">
-                {{ libro.contenido|linebreaks }}
+                {{ libro.contenido|safe }}
             </div>
+
+            <a href="{% url 'posts:detalle_post' libro.pk %}">
+                Ver libro
+            </a>
         </article>
 
     {% empty %}

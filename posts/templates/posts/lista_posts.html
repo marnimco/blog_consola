@@ -1,13 +1,31 @@
-
 {% extends 'posts/base.html' %}
+
+{% block title %}Poemas | Portfolio literario{% endblock %}
 
 {% block content %}
 
 <section class="publicaciones">
-    <h2>Publicaciones literarias</h2>
+    <h2>Poemas</h2>
+
+<div class="archivo-mensual">
+    <h3>Archivo por meses</h3>
+
+    <a href="{% url 'posts:lista_posts' %}">
+        Todos los poemas
+    </a>
+
+    {% for mes in meses %}
+        <a href="{% url 'posts:lista_posts' %}?mes={{ mes|date:'Y-m' }}">
+            {{ mes|date:'F Y'|capfirst }}
+        </a>
+    {% endfor %}
+</div>
+
 
     <p>
-        Un espacio para compartir mis textos.
+        <a href="{% url 'posts:crear_post' %}">
+            + Crear publicación
+        </a>
     </p>
 
     {% for post in posts %}
@@ -21,13 +39,17 @@
             </p>
 
             <div class="texto-publicacion">
-                {{ post.contenido|linebreaks }}
+                {{ post.contenido|safe }}
             </div>
+
+            <a href="{% url 'posts:detalle_post' post.pk %}">
+                Leer poema
+            </a>
         </article>
 
     {% empty %}
 
-        <p>Todavía no hay publicaciones disponibles.</p>
+        <p>Todavía no hay poemas publicados.</p>
 
     {% endfor %}
 

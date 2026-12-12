@@ -1,5 +1,6 @@
-
 {% extends 'posts/base.html' %}
+
+{% block title %}Sobre mí | Portfolio literario{% endblock %}
 
 {% block content %}
 
@@ -8,8 +9,16 @@
 
     {% if biografia %}
 
+        {% if biografia.imagen %}
+            <img
+                src="{{ biografia.imagen.url }}"
+                alt="Imagen de presentación"
+                class="foto-sobre-mi"
+            >
+        {% endif %}
+
         <div class="texto-publicacion">
-            {{ biografia.contenido|linebreaks }}
+            {{ biografia.contenido|safe }}
         </div>
 
     {% else %}

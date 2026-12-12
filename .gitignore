@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 .env
 db.sqlite3
+
+# Configuración personal de VS Code
+.vscode/
+
+# Imágenes cargadas por los usuarios
+media/

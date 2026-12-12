@@ -180,3 +180,82 @@ Una hoja de estilos CSS personalizada.
 El proyecto consiste en un blog literario desarrollado con Django, concebido como portfolio personal de escritora. Su objetivo es permitir la publicación y gestión de obras, poemas, artículos y novedades.
 
 Las funcionalidades de gestión de publicaciones, autenticación de usuarios y almacenamiento en base de datos se incorporarán en futuras etapas.
+
+
+## Instalación y ejecución del proyecto
+
+Este proyecto fue desarrollado con Python y Django.
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/marnimco/blog_consola.git
+cd blog_consola
+```
+
+### 2. Crear y activar un entorno virtual
+
+En Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Instalar las dependencias
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 4. Crear la base de datos
+
+El archivo `db.sqlite3` no se incluye en el repositorio porque está excluido mediante `.gitignore`.
+
+Para generar la base de datos y aplicar las migraciones existentes:
+
+```powershell
+python manage.py migrate
+```
+
+Las migraciones del proyecto se encuentran en las carpetas `migrations` de las aplicaciones correspondientes.
+
+### 5. Crear un superusuario
+
+Para acceder al panel de administración de Django:
+
+```powershell
+python manage.py createsuperuser
+```
+
+Seguir las instrucciones de la terminal para configurar el usuario y la contraseña.
+
+### 6. Iniciar el servidor
+
+```powershell
+python manage.py runserver
+```
+
+Abrir en el navegador:
+
+http://127.0.0.1:8000/
+
+Panel de administración:
+
+http://127.0.0.1:8000/admin/
+
+### 7. Cargar publicaciones
+
+La base de datos generada inicialmente estará vacía.
+
+Desde el panel de administración se pueden crear publicaciones con los siguientes campos:
+
+- Título y contenido.
+- Autor.
+- Sección: Sobre mí, Libros o Poemas.
+- Estado: Borrador, Publicado o Archivado.
+- Imagen opcional.
+
+Para que una publicación aparezca en el sitio, debe tener el estado **Publicado** y estar asignada a la sección correspondiente.
+
+Las imágenes cargadas se almacenan localmente en la carpeta `media/` y deben incorporarse nuevamente en una instalación nueva si no se dispone de una copia de esos archivos.

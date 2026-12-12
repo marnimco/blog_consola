@@ -1,0 +1,51 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ post.titulo }} | Portfolio literario{% endblock %}
+
+{% block content %}
+
+<section class="detalle-publicacion">
+
+    <h2>{{ post.titulo }}</h2>
+
+    <p class="datos-publicacion">
+        {{ post.autor }} |
+        {{ post.fecha_creacion|date:"d/m/Y" }}
+    </p>
+
+    {% if post.imagen %}
+        <img
+            src="{{ post.imagen.url }}"
+            alt="Imagen de {{ post.titulo }}"
+            class="imagen-publicacion"
+        >
+    {% endif %}
+
+    <div class="texto-publicacion">
+        {{ post.contenido|safe }}
+    </div>
+
+
+    <div class="acciones-publicacion">
+        <a href="{% url 'posts:editar_post' post.pk %}">
+            Editar
+        </a>
+
+        <a href="{% url 'posts:eliminar_post' post.pk %}">
+            Eliminar
+        </a>
+    </div>
+
+    <p>
+        {% if post.seccion == 'libros' %}
+            <a href="{% url 'posts:libros' %}">Volver a Libros</a>
+        {% elif post.seccion == 'poemas' %}
+            <a href="{% url 'posts:lista_posts' %}">Volver a Poemas</a>
+        {% else %}
+            <a href="{% url 'posts:inicio' %}">Volver a Sobre mí</a>
+        {% endif %}
+    </p>
+
+</section>
+
+{% endblock %}
