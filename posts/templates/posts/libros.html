@@ -1,3 +1,4 @@
+
 {% extends 'posts/base.html' %}
 
 {% block title %}Libros | Portfolio literario{% endblock %}
@@ -5,6 +6,7 @@
 {% block content %}
 
 <section class="libros">
+
     <h2>Mis libros</h2>
 
     <p>
@@ -15,37 +17,43 @@
 
     {% for libro in libros %}
 
-    {% if libro.imagen %}
-        <img
-            src="{{ libro.imagen.url }}"
-            alt="Portada de {{ libro.titulo }}"
-            class="portada-libro"
-        >
-    {% endif %}
-
-        <article class="entrada-listado">   
-        </article>
-
         <article class="publicacion">
+
+            {% if libro.imagen %}
+                <img
+                    src="{{ libro.imagen.url }}"
+                    alt="Portada de {{ libro.titulo }}"
+                    class="portada-libro"
+                >
+            {% endif %}
+
             <h3>{{ libro.titulo }}</h3>
 
-            <div class="texto-publicacion">
+            <div class="texto-publicacion texto-libro">
                 {{ libro.contenido|safe }}
             </div>
 
-    {% if libro.archivo_pdf %}
-        <a href="{{ libro.archivo_pdf.url }}"
-        download
-        class="boton-descargar">
-            Descargar libro
-        </a>
-    {% else %}
-        <p>Libro próximamente disponible.</p>
-    {% endif %}
+            {% if libro.archivo_pdf %}
+
+                <a
+                    href="{{ libro.archivo_pdf.url }}"
+                    download
+                    class="boton-descargar"
+                >
+                    Descargar libro
+                </a>
+
+            {% else %}
+
+                <p>Libro próximamente disponible.</p>
+
+            {% endif %}
 
         </article>
 
     {% empty %}
+
+        <p>Todavía no hay libros publicados.</p>
 
     {% endfor %}
 

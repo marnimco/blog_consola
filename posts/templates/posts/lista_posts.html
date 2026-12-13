@@ -1,3 +1,4 @@
+
 {% extends 'posts/base.html' %}
 
 {% block title %}Poemas | Portfolio literario{% endblock %}
@@ -5,48 +6,46 @@
 {% block content %}
 
 <section class="publicaciones">
+
     <h2>Poemas</h2>
 
-<div class="archivo-mensual">
-    <h3>Archivo por meses</h3>
+    <!-- Archivo de poemas por meses -->
+    <div class="archivo-mensual">
+        <h3>Archivo por meses</h3>
 
-    <a href="{% url 'posts:lista_posts' %}">
-        Todos los poemas
-    </a>
-
-    {% for mes in meses %}
-        <a href="{% url 'posts:lista_posts' %}?mes={{ mes|date:'Y-m' }}">
-            {{ mes|date:'F Y'|capfirst }}
+        <a href="{% url 'posts:lista_posts' %}">
+            Todos los poemas
         </a>
-    {% endfor %}
-</div>
 
+        {% for mes in meses %}
+            <a href="{% url 'posts:lista_posts' %}?mes={{ mes|date:'Y-m' }}">
+                {{ mes|date:'F Y'|capfirst }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <!-- Crear una nueva publicación -->
     <p>
         <a href="{% url 'posts:crear_post' %}">
             + Crear publicación
         </a>
     </p>
 
+    <!-- Listado de poemas -->
     {% for post in posts %}
 
-        <article class="entrada-listado">   
-        </article>
-        
         <article class="publicacion">
+
             <h3>{{ post.titulo }}</h3>
 
-            <p class="datos-publicacion">
-                {{ post.autor }} |
-                {{ post.fecha_creacion|date:"d/m/Y" }}
-            </p>
+            <p class="datos-publicacion">{{ post.autor }} | {{ post.fecha_creacion|date:"d/m/Y" }}</p>
 
-            <div class="texto-publicacion">
-                {{ post.contenido|safe }}
-            </div>
+            <div class="texto-publicacion">{{ post.contenido|safe }}</div>
 
             <a href="{% url 'posts:detalle_post' post.pk %}">
                 Leer poema
             </a>
+
         </article>
 
     {% empty %}
@@ -58,3 +57,5 @@
 </section>
 
 {% endblock %}
+
+

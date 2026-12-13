@@ -58,5 +58,10 @@ class Post(models.Model):
         default='poemas'
     )
 
+    orden = models.PositiveIntegerField(
+        default=100,
+        verbose_name="Orden en libros"
+    )
+
     def __str__(self):
         return self.titulo

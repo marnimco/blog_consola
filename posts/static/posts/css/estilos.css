@@ -7,7 +7,7 @@ body {
     margin: 0;
     background-color: #f8f5f0;
     color: #413841;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Lora", Georgia, serif;
     font-size: 18px;
     line-height: 1.8;
     min-height: 100vh;
@@ -23,7 +23,7 @@ body {
 header {
     background-color: #e9dfea;
     text-align: center;
-    padding: 55px 20px 30px;
+    padding: 35px 20px 25px;
 }
 
 header h1 {
@@ -193,7 +193,7 @@ section p {
     height: 250px;
     max-width: 100%;
     object-fit: cover;
-    object-position: center 10%;
+    object-position: center 30%;
     margin: 20px auto 30px;
     border-radius: 50%;
     border: 2px solid #d5c7d6;
@@ -405,7 +405,7 @@ footer {
 
     .foto-sobre-mi {
         width: 200px;
-        height: 200px;
+        height: 2000px;
     }
 
     .portada-libro {
@@ -414,4 +414,93 @@ footer {
 }
 
 
+/* Espaciado del texto de los libros */
 
+.texto-publicacion.texto-libro {
+    white-space: normal;
+    line-height: 1.65;
+    margin: 8px 0 12px;
+}
+
+.texto-publicacion.texto-libro p {
+    margin: 0 0 10px;
+}
+
+/* Ocultar párrafos vacíos */
+.texto-publicacion.texto-libro p:empty {
+    display: none;
+}
+
+/* Evitar espacio adicional al final */
+.texto-publicacion.texto-libro p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Identidad tipográfica del portfolio */
+
+body {
+    font-family: "Lora", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+/* Nombre de la autora */
+
+header h1 {
+    font-family: "Lora", Georgia, serif;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+}
+
+/* Títulos de las secciones */
+
+section h2 {
+    font-family: "Lora", Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+}
+
+/* Títulos de libros y poemas */
+
+.publicacion h3,
+.entrada-listado h3 {
+    font-family: "Lora", Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* Enlace para crear publicaciones */
+
+.libros > p > a,
+.publicaciones > p > a {
+    font-size: 14px;
+    text-decoration: none;
+    color: #765878;
+}
+
+
+/* Separación entre el nombre y el menú */
+
+header nav {
+    margin-top: 30px;
+}
+
+/* Espaciado de la sección Sobre mí */
+
+.sobre-mi .foto-sobre-mi {
+    margin-bottom: 30px;
+}
+
+.sobre-mi .texto-publicacion {
+    white-space: normal;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.sobre-mi .texto-publicacion p:first-child {
+    margin-top: 0;
+}

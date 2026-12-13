@@ -16,11 +16,12 @@ def inicio(request):
     )
 
 # Sección Libros
+
 def libros(request):
     libros = Post.objects.filter(
         estado='publicado',
         seccion='libros'
-    ).order_by('-fecha_creacion')
+    ).order_by('orden', '-fecha_creacion')
 
     return render(
         request,
